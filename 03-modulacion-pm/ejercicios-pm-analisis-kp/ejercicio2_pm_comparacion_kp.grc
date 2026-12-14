@@ -1,0 +1,632 @@
+options:
+  parameters:
+    author: Miguel
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: Comparacion directa de s_PM(t) y fi(t) para kp=2 rad/V y kp=0.5 rad/V.
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: ejercicio2_pm_comparacion_kp
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: 'Ejercicio 2 (Inciso 6): Comparacion PM kp=2 vs kp=0.5 rad/V'
+    window_size: (1600, 950)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: import_math
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 12
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: Frecuencia de muestreo (Hz)
+    value: '500000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 312
+    - 12
+    rotation: 0
+    state: enabled
+- name: Am
+  id: variable
+  parameters:
+    comment: Amplitud moduladora constante (V)
+    value: '2.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 448
+    - 12
+    rotation: 0
+    state: enabled
+- name: fm
+  id: variable
+  parameters:
+    comment: Frecuencia moduladora constante (Hz)
+    value: '1000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 576
+    - 12
+    rotation: 0
+    state: enabled
+- name: Ac
+  id: variable
+  parameters:
+    comment: Amplitud portadora constante (V)
+    value: '5.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 704
+    - 12
+    rotation: 0
+    state: enabled
+- name: fc
+  id: variable
+  parameters:
+    comment: Frecuencia portadora constante (Hz)
+    value: '10000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 832
+    - 12
+    rotation: 0
+    state: enabled
+- name: kp_1
+  id: variable
+  parameters:
+    comment: 'Caso original: kp = 2 rad/V (Delta_phi=4 rad, Delta_f=4000 Hz)'
+    value: '2.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 960
+    - 12
+    rotation: 0
+    state: enabled
+- name: kp_2
+  id: variable
+  parameters:
+    comment: 'Inciso 6: kp = 0.5 rad/V (Delta_phi=1 rad, Delta_f=1000 Hz)'
+    value: '0.5'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1088
+    - 12
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_m
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Am
+    comment: Moduladora compartida m(t)
+    freq: fm
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 260
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_c
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Ac
+    comment: Portadora compleja compartida
+    freq: fc
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 492
+    rotation: 0
+    state: enabled
+- name: blocks_throttle_0
+  id: blocks_throttle
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 312
+    - 300
+    rotation: 0
+    state: enabled
+- name: analog_phase_mod_1
+  id: analog_phase_modulator_fc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Rama 1: kp = 2 rad/V'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sensitivity: kp_1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 544
+    - 244
+    rotation: 0
+    state: enabled
+- name: analog_phase_mod_2
+  id: analog_phase_modulator_fc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Rama 2: kp = 0.5 rad/V'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sensitivity: kp_2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 544
+    - 420
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_1
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 808
+    - 268
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_2
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 808
+    - 492
+    rotation: 0
+    state: enabled
+- name: blocks_c2r_pm1
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: s_PM1(t) con kp=2 rad/V
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 220
+    rotation: 0
+    state: enabled
+- name: analog_qd_pm1
+  id: analog_quadrature_demod_cf
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: fi_1(t) en Hz
+    gain: samp_rate/(2*math.pi)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 332
+    rotation: 0
+    state: enabled
+- name: blocks_c2r_pm2
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: s_PM2(t) con kp=0.5 rad/V
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 468
+    rotation: 0
+    state: enabled
+- name: analog_qd_pm2
+  id: analog_quadrature_demod_cf
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: fi_2(t) en Hz
+    gain: samp_rate/(2*math.pi)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 580
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_comp
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 0,0,1,2
+    legend: 'True'
+    name: '"Ejercicio 2 (Inciso 6): Comparacion PM (kp=2 vs kp=0.5 rad/V) [0 a 2 ms]"'
+    nconnections: '3'
+    size: '1000'
+    srate: samp_rate
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0.00025'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_NEG
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    ylabel: Amplitud
+    ymax: '6'
+    ymin: '-6'
+    yunit: '"V"'
+    alpha1: '1.0'
+    color1: blue
+    label1: m(t) [V]
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: red
+    label2: s_PM (kp=2 rad/V, beta_p=4)
+    marker2: '-1'
+    style2: '1'
+    width2: '2'
+    alpha3: '1.0'
+    color3: green
+    label3: s_PM (kp=0.5 rad/V, beta_p=1)
+    marker3: '-1'
+    style3: '1'
+    width3: '2'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: cyan
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: magenta
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: yellow
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: dark red
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: dark green
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: dark blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1280
+    - 220
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_fi_comp
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 1,0,1,2
+    legend: 'True'
+    name: '"Comparacion de Frecuencia Instantanea fi(t) [0 a 2 ms]"'
+    nconnections: '2'
+    size: '1000'
+    srate: samp_rate
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0.0'
+    tr_level: fc
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_NEG
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    ylabel: Frecuencia
+    ymax: '16000'
+    ymin: '4000'
+    yunit: '"Hz"'
+    alpha1: '1.0'
+    color1: red
+    label1: fi (kp=2 rad/V)
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: green
+    label2: fi (kp=0.5 rad/V)
+    marker2: '-1'
+    style2: '1'
+    width2: '2'
+    alpha3: '1.0'
+    color3: green
+    label3: Signal 3
+    marker3: '-1'
+    style3: '1'
+    width3: '1'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: cyan
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: magenta
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: yellow
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: dark red
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: dark green
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: dark blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1280
+    - 468
+    rotation: 0
+    state: enabled
+connections:
+- - analog_sig_source_m
+  - '0'
+  - blocks_throttle_0
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - analog_phase_mod_1
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - analog_phase_mod_2
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - qtgui_time_sink_comp
+  - '0'
+- - analog_phase_mod_1
+  - '0'
+  - blocks_multiply_1
+  - '0'
+- - analog_sig_source_c
+  - '0'
+  - blocks_multiply_1
+  - '1'
+- - analog_phase_mod_2
+  - '0'
+  - blocks_multiply_2
+  - '0'
+- - analog_sig_source_c
+  - '0'
+  - blocks_multiply_2
+  - '1'
+- - blocks_multiply_1
+  - '0'
+  - blocks_c2r_pm1
+  - '0'
+- - blocks_multiply_1
+  - '0'
+  - analog_qd_pm1
+  - '0'
+- - blocks_multiply_2
+  - '0'
+  - blocks_c2r_pm2
+  - '0'
+- - blocks_multiply_2
+  - '0'
+  - analog_qd_pm2
+  - '0'
+- - blocks_c2r_pm1
+  - '0'
+  - qtgui_time_sink_comp
+  - '1'
+- - blocks_c2r_pm2
+  - '0'
+  - qtgui_time_sink_comp
+  - '2'
+- - analog_qd_pm1
+  - '0'
+  - qtgui_time_sink_fi_comp
+  - '0'
+- - analog_qd_pm2
+  - '0'
+  - qtgui_time_sink_fi_comp
+  - '1'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

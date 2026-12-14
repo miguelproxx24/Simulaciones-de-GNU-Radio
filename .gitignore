@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# GNU Radio temporary / auto-generated files
+*.grc.bak
+*.grc~
+top_block.py
+default.py
+
+# Logs and temporary outputs
+*.log
+*.tmp
+.cache/
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,563 @@
+options:
+  parameters:
+    author: GNU Radio MCP
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: comparacion_am_fm
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Comparación de Señales AM y FM
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '192000.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 12
+    rotation: 0
+    state: enabled
+- name: f_msg
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    rangeType: float
+    value: '1000'
+    start: '500'
+    stop: '5000'
+    step: '100'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+    label: f_msg
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 340
+    - 12
+    rotation: 0
+    state: enabled
+- name: f_carr
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    rangeType: float
+    value: '20000'
+    start: '10000'
+    stop: '40000'
+    step: '1000'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+    label: f_carr
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 520
+    - 12
+    rotation: 0
+    state: enabled
+- name: am_index
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    rangeType: float
+    value: '0.8'
+    start: '0.0'
+    stop: '1.5'
+    step: '0.1'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+    label: am_index
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 700
+    - 12
+    rotation: 0
+    state: enabled
+- name: fm_dev
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    rangeType: float
+    value: '5000'
+    start: '1000'
+    stop: '15000'
+    step: '500'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+    label: fm_dev
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 880
+    - 12
+    rotation: 0
+    state: enabled
+- name: msg_src
+  id: analog_sig_source_x
+  parameters:
+    comment: ''
+    samp_rate: samp_rate
+    waveform: analog.GR_COS_WAVE
+    freq: '1000'
+    amp: '1.0'
+    offset: '0'
+    phase: '0'
+    showports: 'False'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 280
+    rotation: 0
+    state: enabled
+- name: am_scale
+  id: blocks_multiply_const_vxx
+  parameters:
+    comment: ''
+    const: am_index
+    vlen: '1'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 160
+    rotation: 0
+    state: enabled
+- name: am_dc
+  id: blocks_add_const_vxx
+  parameters:
+    comment: ''
+    const: '1.0'
+    vlen: '1'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 480
+    - 160
+    rotation: 0
+    state: enabled
+- name: am_carrier
+  id: analog_sig_source_x
+  parameters:
+    comment: ''
+    samp_rate: samp_rate
+    waveform: analog.GR_COS_WAVE
+    freq: '20000'
+    amp: '1.0'
+    offset: '0'
+    phase: '0'
+    showports: 'False'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 480
+    - 240
+    rotation: 0
+    state: enabled
+- name: am_mult
+  id: blocks_multiply_xx
+  parameters:
+    comment: ''
+    num_inputs: '2'
+    vlen: '1'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 700
+    - 180
+    rotation: 0
+    state: enabled
+- name: am_throttle
+  id: blocks_throttle2
+  parameters:
+    comment: ''
+    samples_per_second: samp_rate
+    vlen: '1'
+    ignoretag: 'True'
+    maximum: '0.1'
+    type: float
+    limit: auto
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 880
+    - 180
+    rotation: 0
+    state: enabled
+- name: fm_mod
+  id: analog_frequency_modulator_fc
+  parameters:
+    comment: ''
+    sensitivity: '5000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 380
+    rotation: 0
+    state: enabled
+- name: fm_carrier
+  id: analog_sig_source_x
+  parameters:
+    comment: ''
+    samp_rate: samp_rate
+    waveform: analog.GR_COS_WAVE
+    freq: '20000'
+    amp: '1.0'
+    offset: '0'
+    phase: '0'
+    showports: 'False'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 480
+    rotation: 0
+    state: enabled
+- name: fm_shift
+  id: blocks_multiply_xx
+  parameters:
+    comment: ''
+    num_inputs: '2'
+    vlen: '1'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 520
+    - 400
+    rotation: 0
+    state: enabled
+- name: fm_real
+  id: blocks_complex_to_real
+  parameters:
+    comment: ''
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 700
+    - 400
+    rotation: 0
+    state: enabled
+- name: fm_throttle
+  id: blocks_throttle2
+  parameters:
+    comment: ''
+    samples_per_second: samp_rate
+    vlen: '1'
+    ignoretag: 'True'
+    maximum: '0.1'
+    type: float
+    limit: auto
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 880
+    - 400
+    rotation: 0
+    state: enabled
+- name: time_sink
+  id: qtgui_time_sink_x
+  parameters:
+    comment: ''
+    type: float
+    name: '"Dominio del Tiempo: AM vs FM"'
+    ylabel: Amplitude
+    yunit: ''
+    size: '1024'
+    srate: samp_rate
+    grid: 'False'
+    autoscale: 'False'
+    ymin: '-1'
+    ymax: '1'
+    nconnections: '2'
+    update_time: '0.10'
+    entags: 'True'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_MODE_POS
+    tr_level: '0.0'
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'True'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: Señal AM
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1'
+    label2: Señal FM
+    width2: '1'
+    color2: red
+    style2: '1'
+    marker2: '-1'
+    alpha2: '1'
+    label3: Signal 3
+    width3: 1
+    color3: green
+    style3: 1
+    marker3: -1
+    alpha3: 1.0
+    label4: Signal 4
+    width4: 1
+    color4: black
+    style4: 1
+    marker4: -1
+    alpha4: 1.0
+    label5: Signal 5
+    width5: 1
+    color5: cyan
+    style5: 1
+    marker5: -1
+    alpha5: 1.0
+    label6: Signal 6
+    width6: 1
+    color6: magenta
+    style6: 1
+    marker6: -1
+    alpha6: 1.0
+    label7: Signal 7
+    width7: 1
+    color7: yellow
+    style7: 1
+    marker7: -1
+    alpha7: 1.0
+    label8: Signal 8
+    width8: 1
+    color8: dark red
+    style8: 1
+    marker8: -1
+    alpha8: 1.0
+    label9: Signal 9
+    width9: 1
+    color9: dark green
+    style9: 1
+    marker9: -1
+    alpha9: 1.0
+    label10: Signal 10
+    width10: 1
+    color10: dark blue
+    style10: 1
+    marker10: -1
+    alpha10: 1.0
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1140
+    - 200
+    rotation: 0
+    state: enabled
+- name: freq_sink
+  id: qtgui_freq_sink_x
+  parameters:
+    comment: ''
+    type: float
+    name: '"Espectro de Frecuencia: AM vs FM"'
+    fftsize: '2048'
+    freqhalf: 'True'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    norm_window: 'False'
+    fc: '0'
+    bw: samp_rate
+    grid: 'False'
+    autoscale: 'False'
+    average: 'False'
+    ymin: '-140'
+    ymax: '10'
+    label: Relative Gain
+    units: dB
+    nconnections: '2'
+    update_time: '0.10'
+    showports: 'False'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_level: '0.0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'True'
+    axislabels: 'True'
+    width1: '1'
+    alpha1: '1.0'
+    label2: Espectro FM
+    width2: '1'
+    color2: red
+    alpha2: '1.0'
+    label3: ''''''
+    width3: '1'
+    color3: '"green"'
+    alpha3: '1.0'
+    label4: ''''''
+    width4: '1'
+    color4: '"black"'
+    alpha4: '1.0'
+    label5: ''''''
+    width5: '1'
+    color5: '"cyan"'
+    alpha5: '1.0'
+    label6: ''''''
+    width6: '1'
+    color6: '"magenta"'
+    alpha6: '1.0'
+    label7: ''''''
+    width7: '1'
+    color7: '"yellow"'
+    alpha7: '1.0'
+    label8: ''''''
+    width8: '1'
+    color8: '"dark red"'
+    alpha8: '1.0'
+    label9: ''''''
+    width9: '1'
+    color9: '"dark green"'
+    alpha9: '1.0'
+    label10: ''''''
+    width10: '1'
+    color10: '"dark blue"'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1140
+    - 380
+    rotation: 0
+    state: enabled
+connections:
+- - msg_src
+  - '0'
+  - am_scale
+  - '0'
+- - am_scale
+  - '0'
+  - am_dc
+  - '0'
+- - am_dc
+  - '0'
+  - am_mult
+  - '0'
+- - am_carrier
+  - '0'
+  - am_mult
+  - '1'
+- - am_mult
+  - '0'
+  - am_throttle
+  - '0'
+- - msg_src
+  - '0'
+  - fm_mod
+  - '0'
+- - fm_mod
+  - '0'
+  - fm_shift
+  - '0'
+- - fm_carrier
+  - '0'
+  - fm_shift
+  - '1'
+- - fm_shift
+  - '0'
+  - fm_real
+  - '0'
+- - fm_real
+  - '0'
+  - fm_throttle
+  - '0'
+- - am_throttle
+  - '0'
+  - time_sink
+  - '0'
+- - am_throttle
+  - '0'
+  - freq_sink
+  - '0'
+- - fm_throttle
+  - '0'
+  - time_sink
+  - '1'
+- - fm_throttle
+  - '0'
+  - freq_sink
+  - '1'
+metadata:
+  file_format: 1
+  grc_version: 3.10.0.0

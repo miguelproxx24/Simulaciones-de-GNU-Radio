@@ -1,0 +1,30 @@
+{
+  "wav_file": "C:\\Users\\PC\\Downloads\\Simulaciones de GNU Radio\\01-modulacion-am\\validacion-am-banda-base\\PRUEBA_1KHZ_NORMALIZADA.wav",
+  "wav_fs": 48000,
+  "wav_channels": 1,
+  "wav_duration_s": 3.0,
+  "tx_complex_samples": 7198152,
+  "tx_rate_measured_sps": 2399384.0,
+  "tx_rate_expected_sps": 2400000,
+  "tx_rate_error_ppm": -256.67,
+  "tx_dc_level_mean": 0.50001,
+  "tx_envelope_min": 0.27397,
+  "tx_envelope_max": 0.726047,
+  "tx_modulation_index_estimated": 0.4521,
+  "tx_original_audio_peak": 0.899963,
+  "rx_samples": 143963,
+  "rx_rate_expected_sps": 48000,
+  "rx_rms": 0.641545,
+  "reference_rms": 0.636356,
+  "rx_best_fit_scale": -0.991695,
+  "rx_group_delay_samples": 6,
+  "rx_correlation_coefficient": 0.999781,
+  "rx_rmse_after_scale": 0.013327,
+  "rx_snr_estimate_db": 33.58,
+  "hardware_tests_pending": [
+    "Reconocimiento del ADALM-PlutoSDR por libiio/SoapySDR",
+    "Reconocimiento del RTL-SDR por SoapySDR",
+    "Transmision RF real en 920 MHz",
+    "Recepcion RF real y reproduccion en Audio Sink"
+  ]
+}

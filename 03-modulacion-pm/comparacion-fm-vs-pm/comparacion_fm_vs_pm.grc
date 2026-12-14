@@ -1,0 +1,634 @@
+options:
+  parameters:
+    author: Miguel
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: Comparacion directa de s_FM(t) y s_PM(t) con el mismo indice de modulacion
+      beta = beta_p = 4.
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: comparacion_fm_vs_pm
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Comparacion FM vs PM (Ejercicio 2, Inciso 8)
+    window_size: (1600, 950)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: import_math
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 12
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: Frecuencia de muestreo (Hz)
+    value: '500000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 312
+    - 12
+    rotation: 0
+    state: enabled
+- name: Am
+  id: variable
+  parameters:
+    comment: Amplitud moduladora (V)
+    value: '2.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 448
+    - 12
+    rotation: 0
+    state: enabled
+- name: fm
+  id: variable
+  parameters:
+    comment: Frecuencia moduladora (Hz)
+    value: '1000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 576
+    - 12
+    rotation: 0
+    state: enabled
+- name: Ac
+  id: variable
+  parameters:
+    comment: Amplitud portadora (V)
+    value: '5.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 704
+    - 12
+    rotation: 0
+    state: enabled
+- name: fc
+  id: variable
+  parameters:
+    comment: Frecuencia portadora (Hz)
+    value: '10000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 832
+    - 12
+    rotation: 0
+    state: enabled
+- name: kf
+  id: variable
+  parameters:
+    comment: Sensibilidad FM (Hz/V) -> beta = 4
+    value: '2000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 960
+    - 12
+    rotation: 0
+    state: enabled
+- name: kp
+  id: variable
+  parameters:
+    comment: Sensibilidad PM (rad/V) -> beta_p = 4
+    value: '2.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1088
+    - 12
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_m
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Am
+    comment: Moduladora compartida m(t) = 2*cos(2*pi*1000*t)
+    freq: fm
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 260
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_c
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Ac
+    comment: Portadora compartida Ac*exp(j*2*pi*10000*t)
+    freq: fc
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 492
+    rotation: 0
+    state: enabled
+- name: blocks_throttle_0
+  id: blocks_throttle
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 312
+    - 300
+    rotation: 0
+    state: enabled
+- name: analog_freq_mod_fm
+  id: analog_frequency_modulator_fc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Rama superior: Modulador FM (beta = 4)'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sensitivity: 2*math.pi*kf/samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 544
+    - 244
+    rotation: 0
+    state: enabled
+- name: analog_phase_mod_pm
+  id: analog_phase_modulator_fc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Rama inferior: Modulador PM (beta_p = 4)'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sensitivity: kp
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 544
+    - 420
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_fm
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 808
+    - 268
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_pm
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 808
+    - 492
+    rotation: 0
+    state: enabled
+- name: blocks_c2r_fm
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: s_FM(t)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 220
+    rotation: 0
+    state: enabled
+- name: analog_qd_fm
+  id: analog_quadrature_demod_cf
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: fi_FM(t) [Hz]
+    gain: samp_rate/(2*math.pi)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 332
+    rotation: 0
+    state: enabled
+- name: blocks_c2r_pm
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: s_PM(t)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 468
+    rotation: 0
+    state: enabled
+- name: analog_qd_pm
+  id: analog_quadrature_demod_cf
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: fi_PM(t) [Hz]
+    gain: samp_rate/(2*math.pi)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1008
+    - 580
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_fm_pm
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 0,0,1,2
+    legend: 'True'
+    name: '"Comparacion FM vs PM (beta = beta_p = 4) [0 a 2 ms]"'
+    nconnections: '3'
+    size: '1000'
+    srate: samp_rate
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0.00025'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_NEG
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    ylabel: Amplitud
+    ymax: '6'
+    ymin: '-6'
+    yunit: '"V"'
+    alpha1: '1.0'
+    color1: blue
+    label1: m(t) [V]
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: red
+    label2: s_FM(t) [V]
+    marker2: '-1'
+    style2: '1'
+    width2: '2'
+    alpha3: '1.0'
+    color3: green
+    label3: s_PM(t) [V]
+    marker3: '-1'
+    style3: '1'
+    width3: '2'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: cyan
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: magenta
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: yellow
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: dark red
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: dark green
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: dark blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1280
+    - 220
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_fi_fm_pm
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 1,0,1,2
+    legend: 'True'
+    name: '"Frecuencia Instantanea: fi_FM(t) vs fi_PM(t) (Desfase 90 grados = 0.25
+      ms)"'
+    nconnections: '2'
+    size: '1000'
+    srate: samp_rate
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0.00025'
+    tr_level: fc
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_NEG
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    ylabel: Frecuencia
+    ymax: '16000'
+    ymin: '4000'
+    yunit: '"Hz"'
+    alpha1: '1.0'
+    color1: red
+    label1: fi_FM(t) [Hz]
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: green
+    label2: fi_PM(t) [Hz]
+    marker2: '-1'
+    style2: '1'
+    width2: '2'
+    alpha3: '1.0'
+    color3: green
+    label3: Signal 3
+    marker3: '-1'
+    style3: '1'
+    width3: '1'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: cyan
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: magenta
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: yellow
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: dark red
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: dark green
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: dark blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1280
+    - 468
+    rotation: 0
+    state: enabled
+connections:
+- - analog_sig_source_m
+  - '0'
+  - blocks_throttle_0
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - analog_freq_mod_fm
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - analog_phase_mod_pm
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - qtgui_time_sink_fm_pm
+  - '0'
+- - analog_freq_mod_fm
+  - '0'
+  - blocks_multiply_fm
+  - '0'
+- - analog_sig_source_c
+  - '0'
+  - blocks_multiply_fm
+  - '1'
+- - analog_phase_mod_pm
+  - '0'
+  - blocks_multiply_pm
+  - '0'
+- - analog_sig_source_c
+  - '0'
+  - blocks_multiply_pm
+  - '1'
+- - blocks_multiply_fm
+  - '0'
+  - blocks_c2r_fm
+  - '0'
+- - blocks_multiply_fm
+  - '0'
+  - analog_qd_fm
+  - '0'
+- - blocks_multiply_pm
+  - '0'
+  - blocks_c2r_pm
+  - '0'
+- - blocks_multiply_pm
+  - '0'
+  - analog_qd_pm
+  - '0'
+- - blocks_c2r_fm
+  - '0'
+  - qtgui_time_sink_fm_pm
+  - '1'
+- - blocks_c2r_pm
+  - '0'
+  - qtgui_time_sink_fm_pm
+  - '2'
+- - analog_qd_fm
+  - '0'
+  - qtgui_time_sink_fi_fm_pm
+  - '0'
+- - analog_qd_pm
+  - '0'
+  - qtgui_time_sink_fi_fm_pm
+  - '1'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

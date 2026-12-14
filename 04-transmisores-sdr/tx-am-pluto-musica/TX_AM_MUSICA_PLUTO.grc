@@ -1,0 +1,649 @@
+options:
+  parameters:
+    author: Ing. GNU Radio / MCP
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: TX_AM_MUSICA_PLUTO
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: TX AM DSB-LC con música WAV - ADALM-PlutoSDR (920 MHz)
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '2400000.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 12
+    rotation: 0
+    state: enabled
+- name: audio_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 440
+    - 12
+    rotation: 0
+    state: enabled
+- name: center_freq
+  id: variable
+  parameters:
+    comment: ''
+    value: 920e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 680
+    - 12
+    rotation: 0
+    state: enabled
+- name: audio_cutoff
+  id: variable
+  parameters:
+    comment: ''
+    value: '15000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 920
+    - 12
+    rotation: 0
+    state: enabled
+- name: audio_transition
+  id: variable
+  parameters:
+    comment: ''
+    value: '3000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1160
+    - 12
+    rotation: 0
+    state: enabled
+- name: pluto_uri
+  id: variable
+  parameters:
+    comment: ''
+    value: '"ip:192.168.2.1"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 110
+    rotation: 0
+    state: enabled
+- name: tx_attenuation
+  id: variable
+  parameters:
+    comment: ''
+    value: '60'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 440
+    - 110
+    rotation: 0
+    state: enabled
+- name: rf_bandwidth
+  id: variable
+  parameters:
+    comment: ''
+    value: 200e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 680
+    - 110
+    rotation: 0
+    state: enabled
+- name: wav_file
+  id: variable
+  parameters:
+    comment: ''
+    value: '"audio_prueba_48k.wav"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 920
+    - 110
+    rotation: 0
+    state: enabled
+- name: wav_src
+  id: blocks_wavfile_source
+  parameters:
+    comment: ''
+    repeat: 'True'
+    nchan: '1'
+    file: wav_file
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 20
+    - 360
+    rotation: 0
+    state: enabled
+- name: lpf_audio
+  id: low_pass_filter
+  parameters:
+    comment: ''
+    decim: '1'
+    interp: '1'
+    gain: '1'
+    samp_rate: audio_rate
+    win: window.WIN_HAMMING
+    beta: '6.76'
+    type: fir_filter_fff
+    cutoff_freq: audio_cutoff
+    width: audio_transition
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 250
+    - 360
+    rotation: 0
+    state: enabled
+- name: clip_audio
+  id: analog_rail_ff
+  parameters:
+    comment: ''
+    lo: '-1'
+    hi: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 480
+    - 360
+    rotation: 0
+    state: enabled
+- name: mult_audio
+  id: blocks_multiply_const_vxx
+  parameters:
+    comment: ''
+    const: '0.25'
+    vlen: '1'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 710
+    - 360
+    rotation: 0
+    state: enabled
+- name: add_dc
+  id: blocks_add_xx
+  parameters:
+    comment: ''
+    num_inputs: '2'
+    vlen: '1'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 940
+    - 360
+    rotation: 0
+    state: enabled
+- name: dc_source
+  id: analog_sig_source_x
+  parameters:
+    comment: ''
+    samp_rate: audio_rate
+    waveform: analog.GR_CONST_WAVE
+    freq: '0'
+    amp: '0'
+    offset: '0.5'
+    phase: '0'
+    showports: 'False'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 940
+    - 560
+    rotation: 0
+    state: enabled
+- name: resampler
+  id: rational_resampler_xxx
+  parameters:
+    comment: ''
+    interp: '50'
+    decim: '1'
+    taps: firdes.low_pass(50, samp_rate, audio_cutoff, audio_transition, window.WIN_HAMMING)
+    fbw: '0'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1170
+    - 360
+    rotation: 0
+    state: enabled
+- name: null_source
+  id: blocks_null_source
+  parameters:
+    comment: ''
+    vlen: '1'
+    num_outputs: '1'
+    bus_structure_source: '[[0,],]'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1400
+    - 560
+    rotation: 0
+    state: enabled
+- name: float_to_complex
+  id: blocks_float_to_complex
+  parameters:
+    comment: ''
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1400
+    - 360
+    rotation: 0
+    state: enabled
+- name: pluto_sink
+  id: iio_pluto_sink
+  parameters:
+    comment: ''
+    uri: pluto_uri
+    frequency: int(center_freq)
+    samplerate: int(samp_rate)
+    buffer_size: '32768'
+    cyclic: 'False'
+    attenuation1: tx_attenuation
+    filter_source: '"''Auto''"'
+    filter: '""'
+    fpass: '0'
+    fstop: '0'
+    bandwidth: int(rf_bandwidth)
+    type: fc32
+    len_tag_key: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1630
+    - 360
+    rotation: 0
+    state: enabled
+- name: time_sink_tx
+  id: qtgui_time_sink_x
+  parameters:
+    comment: ''
+    type: complex
+    name: '"TX AM - Tiempo I/Q"'
+    ylabel: Amplitud
+    yunit: '""'
+    size: '16384'
+    srate: samp_rate
+    grid: 'True'
+    autoscale: 'True'
+    ymin: '-1'
+    ymax: '1'
+    nconnections: '1'
+    update_time: '0.10'
+    entags: 'True'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: '0.0'
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'True'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: '"I/Q AM"'
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1'
+    label2: Signal 2
+    width2: 1
+    color2: red
+    style2: 1
+    marker2: -1
+    alpha2: 1.0
+    label3: Signal 3
+    width3: 1
+    color3: green
+    style3: 1
+    marker3: -1
+    alpha3: 1.0
+    label4: Signal 4
+    width4: 1
+    color4: black
+    style4: 1
+    marker4: -1
+    alpha4: 1.0
+    label5: Signal 5
+    width5: 1
+    color5: cyan
+    style5: 1
+    marker5: -1
+    alpha5: 1.0
+    label6: Signal 6
+    width6: 1
+    color6: magenta
+    style6: 1
+    marker6: -1
+    alpha6: 1.0
+    label7: Signal 7
+    width7: 1
+    color7: yellow
+    style7: 1
+    marker7: -1
+    alpha7: 1.0
+    label8: Signal 8
+    width8: 1
+    color8: dark red
+    style8: 1
+    marker8: -1
+    alpha8: 1.0
+    label9: Signal 9
+    width9: 1
+    color9: dark green
+    style9: 1
+    marker9: -1
+    alpha9: 1.0
+    label10: Signal 10
+    width10: 1
+    color10: dark blue
+    style10: 1
+    marker10: -1
+    alpha10: 1.0
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1630
+    - 560
+    rotation: 0
+    state: enabled
+- name: freq_sink_tx
+  id: qtgui_freq_sink_x
+  parameters:
+    comment: ''
+    type: complex
+    name: '"TX AM - Espectro I/Q"'
+    fftsize: '32768'
+    freqhalf: 'True'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    norm_window: 'False'
+    fc: '0'
+    bw: samp_rate
+    grid: 'True'
+    autoscale: 'True'
+    average: '0.2'
+    ymin: '-140'
+    ymax: '10'
+    label: Ganancia relativa
+    units: dB
+    nconnections: '1'
+    update_time: '0.10'
+    showports: 'False'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_level: '0.0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'True'
+    axislabels: 'True'
+    width1: '1'
+    alpha1: '1.0'
+    label2: ''''''
+    width2: '1'
+    color2: '"red"'
+    alpha2: '1.0'
+    label3: ''''''
+    width3: '1'
+    color3: '"green"'
+    alpha3: '1.0'
+    label4: ''''''
+    width4: '1'
+    color4: '"black"'
+    alpha4: '1.0'
+    label5: ''''''
+    width5: '1'
+    color5: '"cyan"'
+    alpha5: '1.0'
+    label6: ''''''
+    width6: '1'
+    color6: '"magenta"'
+    alpha6: '1.0'
+    label7: ''''''
+    width7: '1'
+    color7: '"yellow"'
+    alpha7: '1.0'
+    label8: ''''''
+    width8: '1'
+    color8: '"dark red"'
+    alpha8: '1.0'
+    label9: ''''''
+    width9: '1'
+    color9: '"dark green"'
+    alpha9: '1.0'
+    label10: ''''''
+    width10: '1'
+    color10: '"dark blue"'
+    alpha10: '1.0'
+    label1: '"AM DSB-LC"'
+    color1: '"blue"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1630
+    - 780
+    rotation: 0
+    state: enabled
+- name: note_etapa1
+  id: note
+  parameters:
+    comment: ''
+    note: ETAPA 1 · AUDIO
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 20
+    - 200
+    rotation: 0
+    state: enabled
+- name: note_etapa2
+  id: note
+  parameters:
+    comment: ''
+    note: ETAPA 2 · AM DSB-LC
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 700
+    - 200
+    rotation: 0
+    state: enabled
+- name: note_etapa3
+  id: note
+  parameters:
+    comment: ''
+    note: ETAPA 3 · RF
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1180
+    - 200
+    rotation: 0
+    state: enabled
+- name: note_visualizacion
+  id: note
+  parameters:
+    comment: ''
+    note: VISUALIZACIÓN I/Q
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1630
+    - 470
+    rotation: 0
+    state: enabled
+- name: note_wav
+  id: note
+  parameters:
+    comment: ''
+    note: 'WAV: mono PCM 48 kHz'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 20
+    - 560
+    rotation: 0
+    state: enabled
+- name: note_seguridad
+  id: note
+  parameters:
+    comment: ''
+    note: SEGURIDAD RF
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 20
+    - 720
+    rotation: 0
+    state: enabled
+connections:
+- - wav_src
+  - '0'
+  - lpf_audio
+  - '0'
+- - lpf_audio
+  - '0'
+  - clip_audio
+  - '0'
+- - clip_audio
+  - '0'
+  - mult_audio
+  - '0'
+- - mult_audio
+  - '0'
+  - add_dc
+  - '0'
+- - dc_source
+  - '0'
+  - add_dc
+  - '1'
+- - add_dc
+  - '0'
+  - resampler
+  - '0'
+- - resampler
+  - '0'
+  - float_to_complex
+  - '0'
+- - null_source
+  - '0'
+  - float_to_complex
+  - '1'
+- - float_to_complex
+  - '0'
+  - pluto_sink
+  - '0'
+- - float_to_complex
+  - '0'
+  - time_sink_tx
+  - '0'
+- - float_to_complex
+  - '0'
+  - freq_sink_tx
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.0.0

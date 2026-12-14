@@ -1,0 +1,683 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: Simulacion de Modulacion de Frecuencia (FM) equivalente al script de
+      MATLAB
+    copyright: ''
+    description: Generacion y analisis en tiempo y frecuencia de una senal modulada
+      en frecuencia (FM) con Ac=5V, Am=2V, fc=10kHz, fm=1kHz, Kf=1500 Hz/V, Fs=200kHz.
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: Modulacion_FM
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Simulacion de Modulacion de Frecuencia (FM)
+    window_size: (1400, 900)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 12
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: Frecuencia de muestreo Fs = 200 000 Hz
+    value: '200000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 12
+    rotation: 0
+    state: enabled
+- name: import_math
+  id: import
+  parameters:
+    alias: ''
+    comment: Importa math para el calculo exacto de sensibilidad 2*pi*Kf/samp_rate
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 312
+    - 12
+    rotation: 0
+    state: enabled
+- name: delta_f
+  id: variable
+  parameters:
+    comment: 'Desviacion maxima de frecuencia: delta_f = Kf * Am (inicial = 3000 Hz)'
+    value: Kf * Am
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 432
+    - 12
+    rotation: 0
+    state: enabled
+- name: beta_f
+  id: variable
+  parameters:
+    comment: 'Indice de modulacion FM: beta_f = (Kf * Am) / fm (inicial = 3.0)'
+    value: delta_f / fm
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 552
+    - 12
+    rotation: 0
+    state: enabled
+- name: bw_carson
+  id: variable
+  parameters:
+    comment: 'Ancho de banda por Regla de Carson: BW = 2 * (delta_f + fm) (inicial
+      = 8000 Hz)'
+    value: 2 * (delta_f + fm)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 672
+    - 12
+    rotation: 0
+    state: enabled
+- name: note_titulo
+  id: note
+  parameters:
+    alias: ''
+    comment: Resumen de ecuaciones y valores iniciales de la simulacion FM
+    note: MODULACION FM | s_FM(t) = Ac*cos(2*pi*fc*t + 2*pi*Kf*int(m(t)dt)) | beta_f=3
+      | df=3 kHz | BW=8 kHz
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 816
+    - 20
+    rotation: 0
+    state: enabled
+- name: Ac
+  id: variable_qtgui_range
+  parameters:
+    comment: Amplitud de la senal portadora Ac [V]
+    gui_hint: 0,0,1,3
+    label: Amplitud Portadora Ac [V]
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.5'
+    step: '0.5'
+    stop: '10.0'
+    value: '5.0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 124
+    rotation: 0
+    state: enabled
+- name: Am
+  id: variable_qtgui_range
+  parameters:
+    comment: Amplitud de la senal moduladora Am [V]
+    gui_hint: 0,3,1,3
+    label: Amplitud Moduladora Am [V]
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.1'
+    step: '0.1'
+    stop: '5.0'
+    value: '2.0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 124
+    rotation: 0
+    state: enabled
+- name: fc
+  id: variable_qtgui_range
+  parameters:
+    comment: Frecuencia de la senal portadora fc [Hz]
+    gui_hint: 1,0,1,3
+    label: Frecuencia Portadora fc [Hz]
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '2000'
+    step: '500'
+    stop: '40000'
+    value: '10000'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 376
+    - 124
+    rotation: 0
+    state: enabled
+- name: fm
+  id: variable_qtgui_range
+  parameters:
+    comment: Frecuencia de la senal moduladora fm [Hz]
+    gui_hint: 1,3,1,3
+    label: Frecuencia Moduladora fm [Hz]
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '100'
+    step: '100'
+    stop: '5000'
+    value: '1000'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 124
+    rotation: 0
+    state: enabled
+- name: Kf
+  id: variable_qtgui_range
+  parameters:
+    comment: Sensibilidad de frecuencia Kf [Hz/V]
+    gui_hint: 2,0,1,6
+    label: Sensibilidad de Frecuencia Kf [Hz/V]
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '100'
+    step: '100'
+    stop: '5000'
+    value: '1500'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 744
+    - 124
+    rotation: 0
+    state: enabled
+- name: lbl_beta_f
+  id: variable_qtgui_label
+  parameters:
+    comment: Indicador dinamico del indice de modulacion FM
+    formatter: None
+    gui_hint: 3,0,1,2
+    label: Indice de modulacion (beta_f)
+    type: real
+    value: beta_f
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 260
+    rotation: 0
+    state: enabled
+- name: lbl_delta_f
+  id: variable_qtgui_label
+  parameters:
+    comment: Indicador dinamico de la desviacion maxima de frecuencia
+    formatter: None
+    gui_hint: 3,2,1,2
+    label: Desviacion maxima df [Hz]
+    type: real
+    value: delta_f
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 264
+    - 260
+    rotation: 0
+    state: enabled
+- name: lbl_bw_carson
+  id: variable_qtgui_label
+  parameters:
+    comment: Indicador dinamico del ancho de banda por Regla de Carson
+    formatter: None
+    gui_hint: 3,4,1,2
+    label: Ancho de banda Carson [Hz]
+    type: real
+    value: bw_carson
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 496
+    - 260
+    rotation: 0
+    state: enabled
+- name: note_flujo
+  id: note
+  parameters:
+    alias: ''
+    comment: Arquitectura del flujo de procesamiento
+    note: 'Flujo: m(t)[float] -> Throttle -> Freq Mod[sens=2*pi*Kf/Fs] x Portadora[Ac*exp(j*2*pi*fc*t)]
+      -> Complex to Real -> Sinks'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 744
+    - 268
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_mod
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Am
+    comment: 'Generador de la senal moduladora real: m(t) = Am * cos(2*pi*fm*t)'
+    freq: fm
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 32
+    - 372
+    rotation: 0
+    state: enabled
+- name: blocks_throttle_0
+  id: blocks_throttle
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Controla la frecuencia de muestreo (200 kHz) sin hardware SDR
+    ignoretag: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 296
+    - 412
+    rotation: 0
+    state: enabled
+- name: analog_frequency_modulator_fc_0
+  id: analog_frequency_modulator_fc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Modulador FM en banda base: sensibilidad = 2*pi*Kf/samp_rate [rad/(muestra*V)]'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sensitivity: 2 * math.pi * Kf / samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 528
+    - 444
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_car
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: Ac
+    comment: 'Portadora compleja: Ac * exp(j*2*pi*fc*t) para traslacion de frecuencia'
+    freq: fc
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 32
+    - 540
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_xx_0
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Multiplica envolvente FM por portadora compleja: Ac * exp(j*(2*pi*fc*t
+      + 2*pi*Kf*int(m)))'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 784
+    - 464
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_car
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Conversion complex->float para visualizar portadora real c(t) = Ac*cos(2*pi*fc*t)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 528
+    - 584
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_mod
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'Conversion complex->float: s_FM(t) = Re{z_FM(t)} = Ac*cos(2*pi*fc*t
+      + beta_f*sin(2*pi*fm*t))'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 944
+    - 480
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '0.65'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: dark green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: 'Visualiza 3 ms (600 muestras a 200 kHz = 3 ciclos de m(t)): moduladora,
+      portadora y modulada FM'
+    ctrlpanel: 'True'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 4,0,4,6
+    label1: m(t) Moduladora
+    label10: Signal 10
+    label2: c(t) Portadora
+    label3: s_FM(t) Modulada FM
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"Dominio del Tiempo - Modulacion FM"'
+    nconnections: '3'
+    size: '600'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '2'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '2'
+    width10: '1'
+    width2: '1'
+    width3: '2'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitud
+    ymax: '6.5'
+    ymin: '-6.5'
+    yunit: V
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1176
+    - 376
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"dark green"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: Espectro de frecuencia unilateral (0 a 100 kHz) con portadora en 10 kHz
+      y banda Carson [6, 14] kHz
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '4096'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: 8,0,4,6
+    label: Ganancia Relativa
+    label1: Espectro |S_FM(f)|
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Espectro de Frecuencia (FFT) - Modulacion FM"'
+    nconnections: '1'
+    norm_window: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: float
+    units: dB
+    update_time: '0.10'
+    width1: '2'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '20'
+    ymin: '-100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1176
+    - 540
+    rotation: 0
+    state: enabled
+connections:
+- - analog_frequency_modulator_fc_0
+  - '0'
+  - blocks_multiply_xx_0
+  - '0'
+- - analog_sig_source_x_car
+  - '0'
+  - blocks_complex_to_real_car
+  - '0'
+- - analog_sig_source_x_car
+  - '0'
+  - blocks_multiply_xx_0
+  - '1'
+- - analog_sig_source_x_mod
+  - '0'
+  - blocks_throttle_0
+  - '0'
+- - blocks_complex_to_real_car
+  - '0'
+  - qtgui_time_sink_x_0
+  - '1'
+- - blocks_complex_to_real_mod
+  - '0'
+  - qtgui_freq_sink_x_0
+  - '0'
+- - blocks_complex_to_real_mod
+  - '0'
+  - qtgui_time_sink_x_0
+  - '2'
+- - blocks_multiply_xx_0
+  - '0'
+  - blocks_complex_to_real_mod
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - analog_frequency_modulator_fc_0
+  - '0'
+- - blocks_throttle_0
+  - '0'
+  - qtgui_time_sink_x_0
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

@@ -1,0 +1,360 @@
+options:
+  parameters:
+    id: tx_fm_hackrf
+    title: Transmisor FM - HackRF One
+    author: ''
+    description: Audio WAV a FM de banda ancha
+    generate_options: qt_gui
+    output_language: python
+    category: '[GRC Hier Blocks]'
+    run: 'True'
+    run_options: prompt
+    window_size: 1400,800
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2400000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 200
+    rotation: 0
+    state: enabled
+- name: audio_rate
+  id: variable
+  parameters:
+    value: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 344
+    - 200
+    rotation: 0
+    state: enabled
+- name: wav_rate
+  id: variable
+  parameters:
+    value: '44100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 496
+    - 200
+    rotation: 0
+    state: enabled
+- name: hackrf_tx
+  id: variable
+  parameters:
+    value: '"hackrf=0"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 648
+    - 200
+    rotation: 0
+    state: enabled
+- name: freq_mhz
+  id: variable_qtgui_range
+  parameters:
+    label: Frecuencia (MHz)
+    value: '103.8'
+    start: '88'
+    stop: '108'
+    step: '0.1'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 12
+    rotation: 0
+    state: enabled
+- name: volumen
+  id: variable_qtgui_range
+  parameters:
+    label: Volumen
+    value: '0.5'
+    start: '0'
+    stop: '1'
+    step: '0.05'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 440
+    - 12
+    rotation: 0
+    state: enabled
+- name: if_gain
+  id: variable_qtgui_range
+  parameters:
+    label: Ganancia TX IF (dB)
+    value: '16'
+    start: '0'
+    stop: '47'
+    step: '1'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 688
+    - 12
+    rotation: 0
+    state: enabled
+- name: rf_amp
+  id: variable_qtgui_range
+  parameters:
+    label: Amplificador RF (dB)
+    value: '0'
+    start: '0'
+    stop: '14'
+    step: '14'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 936
+    - 12
+    rotation: 0
+    state: enabled
+- name: wav
+  id: blocks_wavfile_source
+  parameters:
+    file: audio.wav
+    repeat: 'True'
+    nchan: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 96
+    - 430
+    rotation: 0
+    state: enabled
+- name: resamp
+  id: rational_resampler_xxx
+  parameters:
+    type: fff
+    interp: audio_rate
+    decim: wav_rate
+    taps: '[]'
+    fbw: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 344
+    - 414
+    rotation: 0
+    state: enabled
+- name: lpf_audio
+  id: low_pass_filter
+  parameters:
+    type: fir_filter_fff
+    decim: '1'
+    interp: '1'
+    gain: volumen
+    samp_rate: audio_rate
+    cutoff_freq: '15000'
+    width: '3000'
+    win: window.WIN_HAMMING
+    beta: '6.76'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 592
+    - 382
+    rotation: 0
+    state: enabled
+- name: wfm_tx
+  id: analog_wfm_tx
+  parameters:
+    audio_rate: audio_rate
+    quad_rate: samp_rate//5
+    tau: 75e-6
+    max_dev: 75e3
+    fh: 20e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 840
+    - 398
+    rotation: 0
+    state: enabled
+- name: resamp_rf
+  id: rational_resampler_xxx
+  parameters:
+    type: ccc
+    interp: '5'
+    decim: '1'
+    taps: '[]'
+    fbw: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1120
+    - 414
+    rotation: 0
+    state: enabled
+- name: nivel_iq
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: complex
+    const: '0.8'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1360
+    - 426
+    rotation: 0
+    state: enabled
+- name: hackrf_sink
+  id: osmosdr_sink
+  parameters:
+    args: hackrf_tx
+    sync: sync
+    nchan: '1'
+    sample_rate: samp_rate
+    freq0: freq_mhz*1e6
+    corr0: '0'
+    gain0: rf_amp
+    if_gain0: if_gain
+    bb_gain0: '0'
+    bw0: 1.75e6
+    type: fc32
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1568
+    - 386
+    rotation: 0
+    state: enabled
+- name: espectro
+  id: qtgui_freq_sink_x
+  parameters:
+    name: '"Espectro transmitido"'
+    type: complex
+    fftsize: '2048'
+    bw: samp_rate
+    fc: freq_mhz*1e6
+    average: '0.2'
+    ymin: '-120'
+    ymax: '10'
+    grid: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1568
+    - 630
+    rotation: 0
+    state: enabled
+- name: audio_scope
+  id: qtgui_time_sink_x
+  parameters:
+    name: '"Audio al modulador"'
+    type: float
+    size: '1024'
+    srate: audio_rate
+    ymin: '-1'
+    ymax: '1'
+    grid: 'True'
+    autoscale: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 840
+    - 630
+    rotation: 0
+    state: enabled
+connections:
+- - wav
+  - '0'
+  - resamp
+  - '0'
+- - resamp
+  - '0'
+  - lpf_audio
+  - '0'
+- - lpf_audio
+  - '0'
+  - wfm_tx
+  - '0'
+- - lpf_audio
+  - '0'
+  - audio_scope
+  - '0'
+- - wfm_tx
+  - '0'
+  - resamp_rf
+  - '0'
+- - resamp_rf
+  - '0'
+  - nivel_iq
+  - '0'
+- - nivel_iq
+  - '0'
+  - hackrf_sink
+  - '0'
+- - nivel_iq
+  - '0'
+  - espectro
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

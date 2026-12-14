@@ -1,0 +1,1213 @@
+{
+  "tx": {
+    "path": "C:\\Users\\PC\\Downloads\\Simulaciones de GNU Radio\\04-transmisores-sdr\\tx-am-pluto-musica\\TX_AM_MUSICA_PLUTO.grc",
+    "block_count": 27,
+    "connection_count": 11,
+    "variables": {
+      "samp_rate": "2400000.0",
+      "audio_rate": "48000",
+      "center_freq": "920e6",
+      "audio_cutoff": "15000",
+      "audio_transition": "3000",
+      "pluto_uri": "\"ip:192.168.2.1\"",
+      "tx_attenuation": "60",
+      "rf_bandwidth": "200e3",
+      "wav_file": "\"audio_prueba_48k.wav\""
+    },
+    "issues": [],
+    "warnings": [],
+    "blocks": [
+      {
+        "name": "samp_rate",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "2400000.0"
+        }
+      },
+      {
+        "name": "audio_rate",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "48000"
+        }
+      },
+      {
+        "name": "center_freq",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "920e6"
+        }
+      },
+      {
+        "name": "audio_cutoff",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "15000"
+        }
+      },
+      {
+        "name": "audio_transition",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "3000"
+        }
+      },
+      {
+        "name": "pluto_uri",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "\"ip:192.168.2.1\""
+        }
+      },
+      {
+        "name": "tx_attenuation",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "60"
+        }
+      },
+      {
+        "name": "rf_bandwidth",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "200e3"
+        }
+      },
+      {
+        "name": "wav_file",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "\"audio_prueba_48k.wav\""
+        }
+      },
+      {
+        "name": "wav_src",
+        "id": "blocks_wavfile_source",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "repeat": "True",
+          "nchan": "1",
+          "file": "wav_file"
+        }
+      },
+      {
+        "name": "lpf_audio",
+        "id": "low_pass_filter",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "decim": "1",
+          "interp": "1",
+          "gain": "1",
+          "samp_rate": "audio_rate",
+          "win": "window.WIN_HAMMING",
+          "beta": "6.76",
+          "type": "fir_filter_fff",
+          "cutoff_freq": "audio_cutoff",
+          "width": "audio_transition"
+        }
+      },
+      {
+        "name": "clip_audio",
+        "id": "analog_rail_ff",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "lo": "-1",
+          "hi": "1"
+        }
+      },
+      {
+        "name": "mult_audio",
+        "id": "blocks_multiply_const_vxx",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "const": "0.25",
+          "vlen": "1",
+          "type": "float"
+        }
+      },
+      {
+        "name": "add_dc",
+        "id": "blocks_add_xx",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "num_inputs": "2",
+          "vlen": "1",
+          "type": "float"
+        }
+      },
+      {
+        "name": "dc_source",
+        "id": "analog_sig_source_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "samp_rate": "audio_rate",
+          "waveform": "analog.GR_CONST_WAVE",
+          "freq": "0",
+          "amp": "0",
+          "offset": "0.5",
+          "phase": "0",
+          "showports": "False",
+          "type": "float"
+        }
+      },
+      {
+        "name": "resampler",
+        "id": "rational_resampler_xxx",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "interp": "50",
+          "decim": "1",
+          "taps": "firdes.low_pass(50, samp_rate, audio_cutoff, audio_transition, window.WIN_HAMMING)",
+          "fbw": "0",
+          "type": "fff"
+        }
+      },
+      {
+        "name": "null_source",
+        "id": "blocks_null_source",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "vlen": "1",
+          "num_outputs": "1",
+          "bus_structure_source": "[[0,],]",
+          "type": "float"
+        }
+      },
+      {
+        "name": "float_to_complex",
+        "id": "blocks_float_to_complex",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "vlen": "1"
+        }
+      },
+      {
+        "name": "pluto_sink",
+        "id": "iio_pluto_sink",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "uri": "pluto_uri",
+          "frequency": "int(center_freq)",
+          "samplerate": "int(samp_rate)",
+          "buffer_size": "32768",
+          "cyclic": "False",
+          "attenuation1": "tx_attenuation",
+          "filter_source": "\"'Auto'\"",
+          "filter": "\"\"",
+          "fpass": "0",
+          "fstop": "0",
+          "bandwidth": "int(rf_bandwidth)",
+          "type": "fc32",
+          "len_tag_key": "\"\""
+        }
+      },
+      {
+        "name": "time_sink_tx",
+        "id": "qtgui_time_sink_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "type": "complex",
+          "name": "\"TX AM - Tiempo I/Q\"",
+          "ylabel": "Amplitud",
+          "yunit": "\"\"",
+          "size": "16384",
+          "srate": "samp_rate",
+          "grid": "True",
+          "autoscale": "True",
+          "ymin": "-1",
+          "ymax": "1",
+          "nconnections": "1",
+          "update_time": "0.10",
+          "entags": "True",
+          "tr_mode": "qtgui.TRIG_MODE_FREE",
+          "tr_slope": "qtgui.TRIG_SLOPE_POS",
+          "tr_level": "0.0",
+          "tr_delay": "0",
+          "tr_chan": "0",
+          "tr_tag": "\"\"",
+          "ctrlpanel": "False",
+          "legend": "True",
+          "axislabels": "True",
+          "stemplot": "False",
+          "label1": "\"I/Q AM\"",
+          "width1": "1",
+          "color1": "blue",
+          "style1": "1",
+          "marker1": "-1",
+          "alpha1": "1",
+          "label2": "Signal 2",
+          "width2": 1,
+          "color2": "red",
+          "style2": 1,
+          "marker2": -1,
+          "alpha2": 1.0,
+          "label3": "Signal 3",
+          "width3": 1,
+          "color3": "green",
+          "style3": 1,
+          "marker3": -1,
+          "alpha3": 1.0,
+          "label4": "Signal 4",
+          "width4": 1,
+          "color4": "black",
+          "style4": 1,
+          "marker4": -1,
+          "alpha4": 1.0,
+          "label5": "Signal 5",
+          "width5": 1,
+          "color5": "cyan",
+          "style5": 1,
+          "marker5": -1,
+          "alpha5": 1.0,
+          "label6": "Signal 6",
+          "width6": 1,
+          "color6": "magenta",
+          "style6": 1,
+          "marker6": -1,
+          "alpha6": 1.0,
+          "label7": "Signal 7",
+          "width7": 1,
+          "color7": "yellow",
+          "style7": 1,
+          "marker7": -1,
+          "alpha7": 1.0,
+          "label8": "Signal 8",
+          "width8": 1,
+          "color8": "dark red",
+          "style8": 1,
+          "marker8": -1,
+          "alpha8": 1.0,
+          "label9": "Signal 9",
+          "width9": 1,
+          "color9": "dark green",
+          "style9": 1,
+          "marker9": -1,
+          "alpha9": 1.0,
+          "label10": "Signal 10",
+          "width10": 1,
+          "color10": "dark blue",
+          "style10": 1,
+          "marker10": -1,
+          "alpha10": 1.0
+        }
+      },
+      {
+        "name": "freq_sink_tx",
+        "id": "qtgui_freq_sink_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "type": "complex",
+          "name": "\"TX AM - Espectro I/Q\"",
+          "fftsize": "32768",
+          "freqhalf": "True",
+          "wintype": "window.WIN_BLACKMAN_hARRIS",
+          "norm_window": "False",
+          "fc": "0",
+          "bw": "samp_rate",
+          "grid": "True",
+          "autoscale": "True",
+          "average": "0.2",
+          "ymin": "-140",
+          "ymax": "10",
+          "label": "Ganancia relativa",
+          "units": "dB",
+          "nconnections": "1",
+          "update_time": "0.10",
+          "showports": "False",
+          "tr_mode": "qtgui.TRIG_MODE_FREE",
+          "tr_level": "0.0",
+          "tr_chan": "0",
+          "tr_tag": "\"\"",
+          "ctrlpanel": "False",
+          "legend": "True",
+          "axislabels": "True",
+          "width1": "1",
+          "alpha1": "1.0",
+          "label2": "''",
+          "width2": "1",
+          "color2": "\"red\"",
+          "alpha2": "1.0",
+          "label3": "''",
+          "width3": "1",
+          "color3": "\"green\"",
+          "alpha3": "1.0",
+          "label4": "''",
+          "width4": "1",
+          "color4": "\"black\"",
+          "alpha4": "1.0",
+          "label5": "''",
+          "width5": "1",
+          "color5": "\"cyan\"",
+          "alpha5": "1.0",
+          "label6": "''",
+          "width6": "1",
+          "color6": "\"magenta\"",
+          "alpha6": "1.0",
+          "label7": "''",
+          "width7": "1",
+          "color7": "\"yellow\"",
+          "alpha7": "1.0",
+          "label8": "''",
+          "width8": "1",
+          "color8": "\"dark red\"",
+          "alpha8": "1.0",
+          "label9": "''",
+          "width9": "1",
+          "color9": "\"dark green\"",
+          "alpha9": "1.0",
+          "label10": "''",
+          "width10": "1",
+          "color10": "\"dark blue\"",
+          "alpha10": "1.0",
+          "label1": "\"AM DSB-LC\"",
+          "color1": "\"blue\""
+        }
+      },
+      {
+        "name": "note_etapa1",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 1 · AUDIO"
+        }
+      },
+      {
+        "name": "note_etapa2",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 2 · AM DSB-LC"
+        }
+      },
+      {
+        "name": "note_etapa3",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 3 · RF"
+        }
+      },
+      {
+        "name": "note_visualizacion",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "VISUALIZACIÓN I/Q"
+        }
+      },
+      {
+        "name": "note_wav",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "WAV: mono PCM 48 kHz"
+        }
+      },
+      {
+        "name": "note_seguridad",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "SEGURIDAD RF"
+        }
+      }
+    ],
+    "connections": [
+      [
+        "wav_src",
+        "0",
+        "lpf_audio",
+        "0"
+      ],
+      [
+        "lpf_audio",
+        "0",
+        "clip_audio",
+        "0"
+      ],
+      [
+        "clip_audio",
+        "0",
+        "mult_audio",
+        "0"
+      ],
+      [
+        "mult_audio",
+        "0",
+        "add_dc",
+        "0"
+      ],
+      [
+        "dc_source",
+        "0",
+        "add_dc",
+        "1"
+      ],
+      [
+        "add_dc",
+        "0",
+        "resampler",
+        "0"
+      ],
+      [
+        "resampler",
+        "0",
+        "float_to_complex",
+        "0"
+      ],
+      [
+        "null_source",
+        "0",
+        "float_to_complex",
+        "1"
+      ],
+      [
+        "float_to_complex",
+        "0",
+        "pluto_sink",
+        "0"
+      ],
+      [
+        "float_to_complex",
+        "0",
+        "time_sink_tx",
+        "0"
+      ],
+      [
+        "float_to_complex",
+        "0",
+        "freq_sink_tx",
+        "0"
+      ]
+    ]
+  },
+  "rx": {
+    "path": "C:\\Users\\PC\\Downloads\\Simulaciones de GNU Radio\\05-receptores-sdr\\rx-am-rtlsdr-soapy\\RX_AM_MUSICA_RTLSDR.grc",
+    "block_count": 29,
+    "connection_count": 9,
+    "variables": {
+      "samp_rate": "2400000.0",
+      "audio_rate": "48000",
+      "center_freq": "920e6",
+      "audio_cutoff": "15000",
+      "audio_transition": "3000",
+      "rf_cutoff": "20000",
+      "rf_transition": "2000",
+      "rf_decim": "50",
+      "rf_gain": "20",
+      "audio_volume": "4",
+      "rtlsdr_args": "\"driver=rtlsdr\"",
+      "freq_correction": "0"
+    },
+    "issues": [],
+    "warnings": [],
+    "blocks": [
+      {
+        "name": "samp_rate",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "2400000.0"
+        }
+      },
+      {
+        "name": "audio_rate",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "48000"
+        }
+      },
+      {
+        "name": "center_freq",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "920e6"
+        }
+      },
+      {
+        "name": "audio_cutoff",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "15000"
+        }
+      },
+      {
+        "name": "audio_transition",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "3000"
+        }
+      },
+      {
+        "name": "rf_cutoff",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "20000"
+        }
+      },
+      {
+        "name": "rf_transition",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "2000"
+        }
+      },
+      {
+        "name": "rf_decim",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "50"
+        }
+      },
+      {
+        "name": "rf_gain",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "20"
+        }
+      },
+      {
+        "name": "audio_volume",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "4"
+        }
+      },
+      {
+        "name": "rtlsdr_args",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "\"driver=rtlsdr\""
+        }
+      },
+      {
+        "name": "freq_correction",
+        "id": "variable",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "value": "0"
+        }
+      },
+      {
+        "name": "rtlsdr_src",
+        "id": "soapy_rtlsdr_source",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "samp_rate": "samp_rate",
+          "center_freq": "center_freq",
+          "freq_correction": "freq_correction",
+          "agc": "False",
+          "gain": "rf_gain",
+          "bias": "False",
+          "bufflen": "16384",
+          "type": "fc32",
+          "dev_args": "rtlsdr_args"
+        }
+      },
+      {
+        "name": "lpf_rf",
+        "id": "low_pass_filter",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "decim": "rf_decim",
+          "interp": "1",
+          "gain": "1",
+          "samp_rate": "samp_rate",
+          "win": "window.WIN_HAMMING",
+          "beta": "6.76",
+          "type": "fir_filter_ccf",
+          "cutoff_freq": "rf_cutoff",
+          "width": "rf_transition"
+        }
+      },
+      {
+        "name": "complex_to_mag",
+        "id": "blocks_complex_to_mag",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "vlen": "1"
+        }
+      },
+      {
+        "name": "dc_blocker",
+        "id": "dc_blocker_xx",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "length": "1024",
+          "long_form": "True",
+          "type": "ff"
+        }
+      },
+      {
+        "name": "lpf_audio_rx",
+        "id": "low_pass_filter",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "decim": "1",
+          "interp": "1",
+          "gain": "1",
+          "samp_rate": "audio_rate",
+          "win": "window.WIN_HAMMING",
+          "beta": "6.76",
+          "type": "fir_filter_fff",
+          "cutoff_freq": "audio_cutoff",
+          "width": "audio_transition"
+        }
+      },
+      {
+        "name": "mult_audio_rx",
+        "id": "blocks_multiply_const_vxx",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "const": "audio_volume",
+          "vlen": "1",
+          "type": "float"
+        }
+      },
+      {
+        "name": "audio_out",
+        "id": "audio_sink",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "samp_rate": "48000",
+          "ok_to_block": "True",
+          "num_inputs": "1",
+          "device_name": "\"\""
+        }
+      },
+      {
+        "name": "freq_sink_rf",
+        "id": "qtgui_freq_sink_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "type": "complex",
+          "name": "\"RX AM - Espectro RF\"",
+          "fftsize": "1024",
+          "freqhalf": "True",
+          "wintype": "window.WIN_BLACKMAN_hARRIS",
+          "norm_window": "False",
+          "fc": "center_freq",
+          "bw": "samp_rate",
+          "grid": "True",
+          "autoscale": "True",
+          "average": "0.2",
+          "ymin": "-140",
+          "ymax": "10",
+          "label": "Ganancia relativa",
+          "units": "dB",
+          "nconnections": "1",
+          "update_time": "0.10",
+          "showports": "False",
+          "tr_mode": "qtgui.TRIG_MODE_FREE",
+          "tr_level": "0.0",
+          "tr_chan": "0",
+          "tr_tag": "\"\"",
+          "ctrlpanel": "False",
+          "legend": "True",
+          "axislabels": "True",
+          "width1": "1",
+          "alpha1": "1.0",
+          "label2": "''",
+          "width2": "1",
+          "color2": "\"red\"",
+          "alpha2": "1.0",
+          "label3": "''",
+          "width3": "1",
+          "color3": "\"green\"",
+          "alpha3": "1.0",
+          "label4": "''",
+          "width4": "1",
+          "color4": "\"black\"",
+          "alpha4": "1.0",
+          "label5": "''",
+          "width5": "1",
+          "color5": "\"cyan\"",
+          "alpha5": "1.0",
+          "label6": "''",
+          "width6": "1",
+          "color6": "\"magenta\"",
+          "alpha6": "1.0",
+          "label7": "''",
+          "width7": "1",
+          "color7": "\"yellow\"",
+          "alpha7": "1.0",
+          "label8": "''",
+          "width8": "1",
+          "color8": "\"dark red\"",
+          "alpha8": "1.0",
+          "label9": "''",
+          "width9": "1",
+          "color9": "\"dark green\"",
+          "alpha9": "1.0",
+          "label10": "''",
+          "width10": "1",
+          "color10": "\"dark blue\"",
+          "alpha10": "1.0",
+          "label1": "\"Señal RF recibida\"",
+          "color1": "\"blue\""
+        }
+      },
+      {
+        "name": "time_sink_audio",
+        "id": "qtgui_time_sink_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "type": "float",
+          "name": "\"RX AM - Audio (tiempo)\"",
+          "ylabel": "Amplitud",
+          "yunit": "\"\"",
+          "size": "4096",
+          "srate": "audio_rate",
+          "grid": "True",
+          "autoscale": "True",
+          "ymin": "-1",
+          "ymax": "1",
+          "nconnections": "1",
+          "update_time": "0.10",
+          "entags": "True",
+          "tr_mode": "qtgui.TRIG_MODE_FREE",
+          "tr_slope": "qtgui.TRIG_SLOPE_POS",
+          "tr_level": "0.0",
+          "tr_delay": "0",
+          "tr_chan": "0",
+          "tr_tag": "\"\"",
+          "ctrlpanel": "False",
+          "legend": "True",
+          "axislabels": "True",
+          "stemplot": "False",
+          "label1": "\"Audio AM\"",
+          "width1": "1",
+          "color1": "blue",
+          "style1": "1",
+          "marker1": "-1",
+          "alpha1": "1",
+          "label2": "Signal 2",
+          "width2": 1,
+          "color2": "red",
+          "style2": 1,
+          "marker2": -1,
+          "alpha2": 1.0,
+          "label3": "Signal 3",
+          "width3": 1,
+          "color3": "green",
+          "style3": 1,
+          "marker3": -1,
+          "alpha3": 1.0,
+          "label4": "Signal 4",
+          "width4": 1,
+          "color4": "black",
+          "style4": 1,
+          "marker4": -1,
+          "alpha4": 1.0,
+          "label5": "Signal 5",
+          "width5": 1,
+          "color5": "cyan",
+          "style5": 1,
+          "marker5": -1,
+          "alpha5": 1.0,
+          "label6": "Signal 6",
+          "width6": 1,
+          "color6": "magenta",
+          "style6": 1,
+          "marker6": -1,
+          "alpha6": 1.0,
+          "label7": "Signal 7",
+          "width7": 1,
+          "color7": "yellow",
+          "style7": 1,
+          "marker7": -1,
+          "alpha7": 1.0,
+          "label8": "Signal 8",
+          "width8": 1,
+          "color8": "dark red",
+          "style8": 1,
+          "marker8": -1,
+          "alpha8": 1.0,
+          "label9": "Signal 9",
+          "width9": 1,
+          "color9": "dark green",
+          "style9": 1,
+          "marker9": -1,
+          "alpha9": 1.0,
+          "label10": "Signal 10",
+          "width10": 1,
+          "color10": "dark blue",
+          "style10": 1,
+          "marker10": -1,
+          "alpha10": 1.0
+        }
+      },
+      {
+        "name": "freq_sink_audio",
+        "id": "qtgui_freq_sink_x",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "type": "float",
+          "name": "\"RX AM - Audio (espectro)\"",
+          "fftsize": "4096",
+          "freqhalf": "True",
+          "wintype": "window.WIN_BLACKMAN_hARRIS",
+          "norm_window": "False",
+          "fc": "0",
+          "bw": "audio_rate",
+          "grid": "True",
+          "autoscale": "True",
+          "average": "0.2",
+          "ymin": "-140",
+          "ymax": "10",
+          "label": "Ganancia relativa",
+          "units": "dB",
+          "nconnections": "1",
+          "update_time": "0.10",
+          "showports": "False",
+          "tr_mode": "qtgui.TRIG_MODE_FREE",
+          "tr_level": "0.0",
+          "tr_chan": "0",
+          "tr_tag": "\"\"",
+          "ctrlpanel": "False",
+          "legend": "True",
+          "axislabels": "True",
+          "width1": "1",
+          "alpha1": "1.0",
+          "label2": "''",
+          "width2": "1",
+          "color2": "\"red\"",
+          "alpha2": "1.0",
+          "label3": "''",
+          "width3": "1",
+          "color3": "\"green\"",
+          "alpha3": "1.0",
+          "label4": "''",
+          "width4": "1",
+          "color4": "\"black\"",
+          "alpha4": "1.0",
+          "label5": "''",
+          "width5": "1",
+          "color5": "\"cyan\"",
+          "alpha5": "1.0",
+          "label6": "''",
+          "width6": "1",
+          "color6": "\"magenta\"",
+          "alpha6": "1.0",
+          "label7": "''",
+          "width7": "1",
+          "color7": "\"yellow\"",
+          "alpha7": "1.0",
+          "label8": "''",
+          "width8": "1",
+          "color8": "\"dark red\"",
+          "alpha8": "1.0",
+          "label9": "''",
+          "width9": "1",
+          "color9": "\"dark green\"",
+          "alpha9": "1.0",
+          "label10": "''",
+          "width10": "1",
+          "color10": "\"dark blue\"",
+          "alpha10": "1.0",
+          "label1": "\"Audio demodulado\"",
+          "color1": "\"green\""
+        }
+      },
+      {
+        "name": "note_rf",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 1 · RF"
+        }
+      },
+      {
+        "name": "note_demod",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 2 · DEMODULACIÓN"
+        }
+      },
+      {
+        "name": "note_audio",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "ETAPA 3 · AUDIO"
+        }
+      },
+      {
+        "name": "note_vis_rf",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "VISUALIZACIÓN RF"
+        }
+      },
+      {
+        "name": "note_vis_audio",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "VISUALIZACIÓN AUDIO"
+        }
+      },
+      {
+        "name": "note_sync",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "SINCRONIZACIÓN TX/RX"
+        }
+      },
+      {
+        "name": "note_seguridad",
+        "id": "note",
+        "coordinate": null,
+        "parameters": {
+          "comment": "",
+          "note": "SEGURIDAD RF"
+        }
+      }
+    ],
+    "connections": [
+      [
+        "rtlsdr_src",
+        "0",
+        "lpf_rf",
+        "0"
+      ],
+      [
+        "lpf_rf",
+        "0",
+        "complex_to_mag",
+        "0"
+      ],
+      [
+        "complex_to_mag",
+        "0",
+        "dc_blocker",
+        "0"
+      ],
+      [
+        "dc_blocker",
+        "0",
+        "lpf_audio_rx",
+        "0"
+      ],
+      [
+        "lpf_audio_rx",
+        "0",
+        "mult_audio_rx",
+        "0"
+      ],
+      [
+        "mult_audio_rx",
+        "0",
+        "audio_out",
+        "0"
+      ],
+      [
+        "rtlsdr_src",
+        "0",
+        "freq_sink_rf",
+        "0"
+      ],
+      [
+        "mult_audio_rx",
+        "0",
+        "time_sink_audio",
+        "0"
+      ],
+      [
+        "mult_audio_rx",
+        "0",
+        "freq_sink_audio",
+        "0"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "check": "TX center_freq = 920 MHz",
+      "ok": true,
+      "detail": "920e6"
+    },
+    {
+      "check": "RX center_freq = 920 MHz",
+      "ok": true,
+      "detail": "920e6"
+    },
+    {
+      "check": "TX samp_rate = 2.4 MS/s",
+      "ok": true,
+      "detail": "2400000.0"
+    },
+    {
+      "check": "RX samp_rate = 2.4 MS/s",
+      "ok": true,
+      "detail": "2400000.0"
+    },
+    {
+      "check": "TX audio_rate = 48 kHz",
+      "ok": true,
+      "detail": "48000"
+    },
+    {
+      "check": "RX audio_rate = 48 kHz",
+      "ok": true,
+      "detail": "48000"
+    },
+    {
+      "check": "TX audio_cutoff = 15 kHz",
+      "ok": true,
+      "detail": "15000"
+    },
+    {
+      "check": "RX audio_cutoff = 15 kHz",
+      "ok": true,
+      "detail": "15000"
+    },
+    {
+      "check": "TX resampler 50/1",
+      "ok": true,
+      "detail": {
+        "comment": "",
+        "interp": "50",
+        "decim": "1",
+        "taps": "firdes.low_pass(50, samp_rate, audio_cutoff, audio_transition, window.WIN_HAMMING)",
+        "fbw": "0",
+        "type": "fff"
+      }
+    },
+    {
+      "check": "RX LPF RF decimacion 50",
+      "ok": true,
+      "detail": {
+        "comment": "",
+        "decim": "rf_decim",
+        "interp": "1",
+        "gain": "1",
+        "samp_rate": "samp_rate",
+        "win": "window.WIN_HAMMING",
+        "beta": "6.76",
+        "type": "fir_filter_ccf",
+        "cutoff_freq": "rf_cutoff",
+        "width": "rf_transition"
+      }
+    },
+    {
+      "check": "RX rf_decim = 50",
+      "ok": true,
+      "detail": "50"
+    },
+    {
+      "check": "RX Audio Sink 48 kHz mono",
+      "ok": true,
+      "detail": {
+        "comment": "",
+        "samp_rate": "48000",
+        "ok_to_block": "True",
+        "num_inputs": "1",
+        "device_name": "\"\""
+      }
+    },
+    {
+      "check": "Archivo WAV existe",
+      "ok": true,
+      "detail": "audio_prueba_48k.wav"
+    },
+    {
+      "check": "Python TX compila",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Python RX compila",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "TX cadena float->complex->Pluto fc32",
+      "ok": true,
+      "detail": "WAV float → LPF float → Rail float → ×0.25 float → Add float → Resampler fff → FloatToComplex → Pluto fc32"
+    },
+    {
+      "check": "RX cadena complex->float->Audio",
+      "ok": true,
+      "detail": "Soapy fc32 → LPF ccf → ComplexToMag float → DC Blocker ff → LPF fff → ×4 float → Audio Sink float"
+    }
+  ],
+  "all_ok": true
+}

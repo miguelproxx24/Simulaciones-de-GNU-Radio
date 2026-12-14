@@ -1,0 +1,297 @@
+options:
+  parameters:
+    id: rx_fm_rtlsdr
+    title: Receptor FM - RTL-SDR
+    author: ''
+    description: Receptor FM de banda ancha
+    generate_options: qt_gui
+    output_language: python
+    category: '[GRC Hier Blocks]'
+    run: 'True'
+    run_options: prompt
+    window_size: 1400,800
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2400000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 200
+    rotation: 0
+    state: enabled
+- name: offset
+  id: variable
+  parameters:
+    value: '400000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 344
+    - 200
+    rotation: 0
+    state: enabled
+- name: rtl_dev
+  id: variable
+  parameters:
+    value: '"rtl=0"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 496
+    - 200
+    rotation: 0
+    state: enabled
+- name: taps_canal
+  id: variable_low_pass_filter_taps
+  parameters:
+    gain: '1'
+    samp_rate: samp_rate
+    cutoff_freq: 100e3
+    width: 50e3
+    win: window.WIN_HAMMING
+    beta: '6.76'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 648
+    - 200
+    rotation: 0
+    state: enabled
+- name: freq_mhz
+  id: variable_qtgui_range
+  parameters:
+    label: Frecuencia (MHz)
+    value: '103.8'
+    start: '88'
+    stop: '108'
+    step: '0.1'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 192
+    - 12
+    rotation: 0
+    state: enabled
+- name: volumen
+  id: variable_qtgui_range
+  parameters:
+    label: Volumen
+    value: '0.7'
+    start: '0'
+    stop: '2'
+    step: '0.05'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 440
+    - 12
+    rotation: 0
+    state: enabled
+- name: rf_gain
+  id: variable_qtgui_range
+  parameters:
+    label: Ganancia RF (dB)
+    value: '30'
+    start: '0'
+    stop: '49.6'
+    step: '0.1'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 688
+    - 12
+    rotation: 0
+    state: enabled
+- name: sdr
+  id: osmosdr_source
+  parameters:
+    args: rtl_dev
+    sync: sync
+    nchan: '1'
+    sample_rate: samp_rate
+    freq0: freq_mhz*1e6 - offset
+    corr0: '0'
+    type: fc32
+    gain_mode0: 'False'
+    gain0: rf_gain
+    if_gain0: '20'
+    bb_gain0: '20'
+    bw0: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 96
+    - 394
+    rotation: 0
+    state: enabled
+- name: filtro_canal
+  id: freq_xlating_fir_filter_xxx
+  parameters:
+    type: ccc
+    decim: '5'
+    taps: taps_canal
+    center_freq: offset
+    samp_rate: samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 376
+    - 422
+    rotation: 0
+    state: enabled
+- name: wfm_rx
+  id: analog_wfm_rcv
+  parameters:
+    quad_rate: samp_rate/5
+    audio_decimation: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 632
+    - 430
+    rotation: 0
+    state: enabled
+- name: vol
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: float
+    const: volumen
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 864
+    - 438
+    rotation: 0
+    state: enabled
+- name: parlante
+  id: audio_sink
+  parameters:
+    samp_rate: '48000'
+    device_name: ''
+    num_inputs: '1'
+    ok_to_block: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1152
+    - 422
+    rotation: 0
+    state: enabled
+- name: espectro
+  id: qtgui_freq_sink_x
+  parameters:
+    name: '"Canal FM recibido"'
+    type: complex
+    fftsize: '2048'
+    bw: samp_rate/5
+    fc: freq_mhz*1e6
+    average: '0.2'
+    ymin: '-120'
+    ymax: '10'
+    grid: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 632
+    - 610
+    rotation: 0
+    state: enabled
+- name: audio_scope
+  id: qtgui_time_sink_x
+  parameters:
+    name: '"Audio recibido"'
+    type: float
+    size: '1024'
+    srate: '48000'
+    ymin: '-1'
+    ymax: '1'
+    grid: 'True'
+    autoscale: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1152
+    - 610
+    rotation: 0
+    state: enabled
+connections:
+- - sdr
+  - '0'
+  - filtro_canal
+  - '0'
+- - filtro_canal
+  - '0'
+  - wfm_rx
+  - '0'
+- - filtro_canal
+  - '0'
+  - espectro
+  - '0'
+- - wfm_rx
+  - '0'
+  - vol
+  - '0'
+- - vol
+  - '0'
+  - parlante
+  - '0'
+- - vol
+  - '0'
+  - audio_scope
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
